@@ -1,0 +1,696 @@
+/* ========================================
+   🎨 DASHBOARD ADMIN - CSS PROFESSIONNEL
+   Design moderne et élégant
+   ======================================== */
+
+/* =========================================================
+   VARIABLES GLOBALES - Palette professionnelle
+========================================================= */
+:root {
+    /* Couleurs principales */
+    --admin-primary: #1e293b;
+    --admin-primary-light: #334155;
+    --admin-primary-dark: #0f172a;
+    
+    /* Couleurs d'action */
+    --admin-accent: #2563eb;
+    --admin-accent-hover: #1d4ed8;
+    --admin-success: #16a34a;
+    --admin-success-hover: #15803d;
+    --admin-danger: #dc2626;
+    --admin-danger-hover: #b91c1c;
+    --admin-warning: #f59e0b;
+    --admin-warning-hover: #d97706;
+    --admin-info: #0ea5e9;
+    
+    /* Couleurs de fond */
+    --admin-bg: #f1f5f9;
+    --admin-card-bg: #ffffff;
+    --admin-hover-bg: #f8fafc;
+    
+    /* Bordures et textes */
+    --admin-border: #e2e8f0;
+    --admin-border-light: #f1f5f9;
+    --admin-text-primary: #0f172a;
+    --admin-text-secondary: #475569;
+    --admin-text-muted: #64748b;
+    
+    /* Ombres */
+    --admin-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --admin-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+    --admin-shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+    --admin-shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.15);
+    
+    /* Espacements */
+    --admin-radius-sm: 8px;
+    --admin-radius-md: 12px;
+    --admin-radius-lg: 16px;
+    --admin-radius-xl: 20px;
+}
+
+/* =========================================================
+   WRAPPER PRINCIPAL - Isolation complète
+========================================================= */
+.admin-dashboard-wrapper {
+    font-family: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--admin-bg);
+    color: var(--admin-text-primary);
+    min-height: 100vh;
+    padding: 40px 0;
+    line-height: 1.6;
+}
+
+.admin-dashboard-wrapper * {
+    box-sizing: border-box;
+}
+
+/* Container */
+.admin-dashboard-wrapper .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================================
+   HEADER - Bannière de bienvenue
+========================================================= */
+.admin-dashboard-wrapper .admin-header {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-light) 100%);
+    border-radius: var(--admin-radius-xl);
+    padding: 40px 45px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    box-shadow: var(--admin-shadow-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de fond animé */
+.admin-dashboard-wrapper .admin-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+}
+
+.admin-dashboard-wrapper .admin-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-dashboard-wrapper .admin-header h1 i {
+    margin-right: 12px;
+    color: #93c5fd;
+}
+
+/* =========================================================
+   NOTIFICATIONS DROPDOWN
+========================================================= */
+.admin-dashboard-wrapper .dropdown {
+    position: relative;
+    z-index: 2;
+}
+
+.admin-dashboard-wrapper .dropdown .btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: var(--admin-radius-md);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-dashboard-wrapper .dropdown .btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.admin-dashboard-wrapper .dropdown-menu {
+    border-radius: var(--admin-radius-lg);
+    border: none;
+    padding: 8px;
+    box-shadow: var(--admin-shadow-xl);
+    min-width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.admin-dashboard-wrapper .dropdown-item {
+    border-radius: var(--admin-radius-sm);
+    padding: 12px 16px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.admin-dashboard-wrapper .dropdown-item:hover {
+    background-color: var(--admin-hover-bg);
+    transform: translateX(4px);
+}
+
+.admin-dashboard-wrapper .dropdown-item.fw-bold.bg-light {
+    background-color: #eff6ff !important;
+    border-left: 3px solid var(--admin-info);
+    font-weight: 600;
+}
+
+.admin-dashboard-wrapper .dropdown-divider {
+    margin: 8px 0;
+    border-color: var(--admin-border-light);
+}
+
+/* =========================================================
+   BOUTON DÉCONNEXION
+========================================================= */
+.admin-dashboard-wrapper .btn-danger.mb-4 {
+    background: linear-gradient(135deg, var(--admin-danger) 0%, var(--admin-danger-hover) 100%);
+    border: none;
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: var(--admin-radius-md);
+    transition: all 0.3s ease;
+    box-shadow: var(--admin-shadow-sm);
+}
+
+.admin-dashboard-wrapper .btn-danger.mb-4:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-md);
+}
+
+/* =========================================================
+   SÉPARATEUR
+========================================================= */
+.admin-dashboard-wrapper hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--admin-border), transparent);
+    margin: 50px 0;
+}
+
+/* =========================================================
+   TITRES DE SECTION
+========================================================= */
+.admin-dashboard-wrapper h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--admin-text-primary);
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--admin-accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-dashboard-wrapper h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--admin-info) 0%, transparent 100%);
+}
+
+/* =========================================================
+   CARDS - Design moderne avec grille
+========================================================= */
+.admin-dashboard-wrapper .card {
+    background-color: var(--admin-card-bg);
+    border-radius: var(--admin-radius-xl);
+    padding: 28px;
+    border: 1px solid var(--admin-border);
+    box-shadow: var(--admin-shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-dashboard-wrapper .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--admin-accent), var(--admin-info));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.admin-dashboard-wrapper .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--admin-shadow-lg);
+    border-color: var(--admin-accent);
+}
+
+.admin-dashboard-wrapper .card:hover::before {
+    opacity: 1;
+}
+
+/* Cards formateurs - accent bleu */
+.admin-dashboard-wrapper .card.mb-4 {
+    border-top: 4px solid var(--admin-accent);
+}
+
+/* Cards apprenants - accent vert */
+.admin-dashboard-wrapper .card.mb-3 {
+    border-top: 4px solid var(--admin-success);
+}
+
+/* =========================================================
+   USER INFO - Photo et détails
+========================================================= */
+.admin-dashboard-wrapper .d-flex.align-items-center.mb-3 {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--admin-border-light);
+    margin-bottom: 24px !important;
+}
+
+.admin-dashboard-wrapper img.rounded-circle {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 4px solid var(--admin-border);
+    box-shadow: var(--admin-shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard-wrapper img.rounded-circle:hover {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.admin-dashboard-wrapper h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--admin-text-primary);
+    margin-bottom: 4px;
+}
+
+.admin-dashboard-wrapper small {
+    font-size: 14px;
+    color: var(--admin-text-muted);
+}
+
+/* =========================================================
+   SOUS-TITRES (h5, h6)
+========================================================= */
+.admin-dashboard-wrapper h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--admin-text-secondary);
+    margin-top: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.admin-dashboard-wrapper h6 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--admin-accent);
+    margin-bottom: 12px;
+}
+
+/* =========================================================
+   FORMULAIRES - Design épuré et moderne
+========================================================= */
+.admin-dashboard-wrapper label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--admin-text-secondary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.admin-dashboard-wrapper .form-control,
+.admin-dashboard-wrapper .form-select {
+    border-radius: var(--admin-radius-md);
+    border: 2px solid var(--admin-border);
+    padding: 12px 16px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background-color: var(--admin-card-bg);
+}
+
+.admin-dashboard-wrapper .form-control:focus,
+.admin-dashboard-wrapper .form-select:focus {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    outline: none;
+    background-color: #ffffff;
+}
+
+.admin-dashboard-wrapper .form-control:hover,
+.admin-dashboard-wrapper .form-select:hover {
+    border-color: var(--admin-text-muted);
+}
+
+.admin-dashboard-wrapper textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+/* Select avec icône personnalisée */
+.admin-dashboard-wrapper .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%232563eb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+    padding-right: 40px;
+}
+
+/* =========================================================
+   BOUTONS - Design professionnel avec gradients
+========================================================= */
+.admin-dashboard-wrapper .btn {
+    border-radius: var(--admin-radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-dashboard-wrapper .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.admin-dashboard-wrapper .btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.admin-dashboard-wrapper .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-md);
+}
+
+.admin-dashboard-wrapper .btn:active {
+    transform: translateY(0);
+}
+
+/* Bouton Primary */
+.admin-dashboard-wrapper .btn-primary {
+    background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-hover) 100%);
+    color: white;
+}
+
+/* Bouton Success */
+.admin-dashboard-wrapper .btn-success {
+    background: linear-gradient(135deg, var(--admin-success) 0%, var(--admin-success-hover) 100%);
+    color: white;
+}
+
+/* Bouton Danger */
+.admin-dashboard-wrapper .btn-danger {
+    background: linear-gradient(135deg, var(--admin-danger) 0%, var(--admin-danger-hover) 100%);
+    color: white;
+}
+
+/* Bouton Warning */
+.admin-dashboard-wrapper .btn-warning {
+    background: linear-gradient(135deg, var(--admin-warning) 0%, var(--admin-warning-hover) 100%);
+    color: white;
+}
+
+/* Bouton Info */
+.admin-dashboard-wrapper .btn-info {
+    background: linear-gradient(135deg, var(--admin-info) 0%, #0284c7 100%);
+    color: white;
+}
+
+/* Boutons small */
+.admin-dashboard-wrapper .btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   LISTE DES COURS
+========================================================= */
+.admin-dashboard-wrapper .list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-dashboard-wrapper .list-group-item {
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-md);
+    padding: 16px 20px;
+    background-color: var(--admin-card-bg);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-dashboard-wrapper .list-group-item:hover {
+    background-color: var(--admin-hover-bg);
+    border-left: 4px solid var(--admin-accent);
+    padding-left: 24px;
+    box-shadow: var(--admin-shadow-sm);
+}
+
+/* Actions des cours */
+.admin-dashboard-wrapper .d-flex.gap-1 {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   ALERTES
+========================================================= */
+.admin-dashboard-wrapper .alert {
+    border-radius: var(--admin-radius-md);
+    border: none;
+    padding: 16px 20px;
+    font-weight: 500;
+    box-shadow: var(--admin-shadow-sm);
+    display: flex;
+    align-items: center;
+}
+
+.admin-dashboard-wrapper .alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border-left: 4px solid var(--admin-success);
+}
+
+.admin-dashboard-wrapper .alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid var(--admin-danger);
+}
+
+/* =========================================================
+   BADGES ET STATUTS
+========================================================= */
+.admin-dashboard-wrapper .text-success {
+    font-weight: 700;
+    color: var(--admin-success) !important;
+}
+
+.admin-dashboard-wrapper .text-danger {
+    font-weight: 700;
+    color: var(--admin-danger) !important;
+}
+
+/* =========================================================
+   GRID RESPONSIVE
+========================================================= */
+.admin-dashboard-wrapper .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -12px;
+    margin-left: -12px;
+}
+
+.admin-dashboard-wrapper .row > * {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.admin-dashboard-wrapper .col-md-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+.admin-dashboard-wrapper .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+.admin-dashboard-wrapper .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+.admin-dashboard-wrapper .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.admin-dashboard-wrapper .col-12 { flex: 0 0 100%; max-width: 100%; }
+
+/* =========================================================
+   MARGES ET ESPACEMENTS
+========================================================= */
+.admin-dashboard-wrapper .mb-2 { margin-bottom: 0.5rem !important; }
+.admin-dashboard-wrapper .mb-3 { margin-bottom: 1rem !important; }
+.admin-dashboard-wrapper .mb-4 { margin-bottom: 1.5rem !important; }
+.admin-dashboard-wrapper .mt-2 { margin-top: 0.5rem !important; }
+.admin-dashboard-wrapper .mt-4 { margin-top: 1.5rem !important; }
+.admin-dashboard-wrapper .me-3 { margin-right: 1rem !important; }
+.admin-dashboard-wrapper .p-3 { padding: 1rem !important; }
+.admin-dashboard-wrapper .p-4 { padding: 1.5rem !important; }
+
+/* =========================================================
+   UTILITAIRES
+========================================================= */
+.admin-dashboard-wrapper .d-flex { display: flex !important; }
+.admin-dashboard-wrapper .d-inline { display: inline !important; }
+.admin-dashboard-wrapper .d-inline-block { display: inline-block !important; }
+.admin-dashboard-wrapper .d-none { display: none !important; }
+.admin-dashboard-wrapper .justify-content-between { justify-content: space-between !important; }
+.admin-dashboard-wrapper .align-items-center { align-items: center !important; }
+.admin-dashboard-wrapper .text-center { text-align: center !important; }
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-dashboard-wrapper .card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLETTES
+========================================================= */
+@media (max-width: 992px) {
+    .admin-dashboard-wrapper .admin-header {
+        padding: 30px 25px;
+    }
+    
+    .admin-dashboard-wrapper .admin-header h1 {
+        font-size: 26px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILES
+========================================================= */
+@media (max-width: 768px) {
+    .admin-dashboard-wrapper {
+        padding: 20px 0;
+    }
+    
+    .admin-dashboard-wrapper .container {
+        padding: 0 16px;
+    }
+    
+    .admin-dashboard-wrapper .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px 20px;
+    }
+    
+    .admin-dashboard-wrapper .admin-header h1 {
+        font-size: 22px;
+    }
+    
+    .admin-dashboard-wrapper h2 {
+        font-size: 20px;
+    }
+    
+    .admin-dashboard-wrapper .card {
+        padding: 20px;
+    }
+    
+    .admin-dashboard-wrapper .btn {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+    
+    .admin-dashboard-wrapper .d-flex.gap-1 {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .admin-dashboard-wrapper .col-md-2,
+    .admin-dashboard-wrapper .col-md-3,
+    .admin-dashboard-wrapper .col-md-4,
+    .admin-dashboard-wrapper .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 12px;
+    }
+    
+    .admin-dashboard-wrapper img.rounded-circle {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .admin-dashboard-wrapper .dropdown-menu {
+        min-width: 280px;
+    }
+}
+
+/* =========================================================
+   SCROLLBAR PERSONNALISÉE
+========================================================= */
+.admin-dashboard-wrapper .dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-dashboard-wrapper .dropdown-menu::-webkit-scrollbar-track {
+    background: var(--admin-border-light);
+    border-radius: 10px;
+}
+
+.admin-dashboard-wrapper .dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--admin-text-muted);
+    border-radius: 10px;
+}
+
+.admin-dashboard-wrapper .dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--admin-text-secondary);
+}

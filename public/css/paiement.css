@@ -1,0 +1,109 @@
+/* --- Base --- */
+body {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    background-color: #f1f5f9; /* admin-bg */
+    margin: 0;
+    padding: 0;
+}
+
+/* Font Awesome variables */
+:root {
+    --fa-style-family-classic: "Font Awesome 6 Free";
+    --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free";
+    --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free";
+    --fa-style-family-brands: "Font Awesome 6 Brands";
+    --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+
+    /* Couleurs admin */
+    --admin-primary: #2b384e;
+    --admin-secondary: #334155;
+    --admin-accent: #6b94eb;
+    --admin-success: #67c98b;
+    --admin-danger: #d35c5c;
+    --admin-bg: #f1f5f9;
+    --admin-card: #ffffff;
+    --admin-border: #e2e8f0;
+    --admin-muted: #64748b;
+}
+
+/* --- Wrapper principal --- */
+.payment-wrapper {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Titres */
+.payment-wrapper h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--admin-primary);
+}
+
+.payment-wrapper h2 {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--admin-secondary);
+}
+
+/* Carte */
+.payment-wrapper .card {
+    background: var(--admin-card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    padding: 20px;
+}
+
+/* Boutons */
+.payment-wrapper .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+}
+
+.payment-wrapper .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.payment-wrapper .btn-success { background-color: var(--admin-success); color: #fff; }
+.payment-wrapper .btn-warning { background-color: #d97706; color: #fff; }
+.payment-wrapper .btn-primary { background-color: var(--admin-primary); color: #fff; }
+.payment-wrapper .btn-secondary { background-color: var(--admin-secondary); color: #fff; }
+
+/* Alert */
+.payment-wrapper .alert-success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+/* Texte muted */
+.payment-wrapper .text-muted {
+    color: var(--admin-muted);
+    margin-bottom: 15px;
+}
+
+/* Form spacing */
+.payment-wrapper form { margin-bottom: 10px; }
+
+/* --- Responsive --- */
+@media (max-width: 576px) {
+    .payment-wrapper .card { padding: 15px; }
+    .payment-wrapper h1 { font-size: 1.6rem; }
+    .payment-wrapper h2 { font-size: 1.3rem; }
+    .payment-wrapper .btn { width: 100%; font-size: 0.95rem; padding: 10px; }
+}
